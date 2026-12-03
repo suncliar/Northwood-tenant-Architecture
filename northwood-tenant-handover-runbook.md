@@ -1,7 +1,7 @@
 # Northwood Architects tenant handover
 
 **Document type:** Runbook | **Audience:** Head of Operations and IT support | **Version:** 1.0
-**Tenant:** northwood.example.com (replace with your domain) | **Licence:** Microsoft 365 Business Premium plus Entra ID P2
+**Tenant:** adnusktech.com.ng) | **Licence:** Microsoft 365 Business Premium plus Entra ID P2
 
 ---
 
@@ -21,24 +21,24 @@ This runbook documents how the Northwood Architects tenant was configured, how t
 | Group | Purpose | Members |
 |---|---|---|
 | NW-Design | Design department | Design staff |
-| NW-ProjectManagement | Project Management department | PM staff |
+| NW-Project Management | Project Management department | PM staff |
 | NW-Finance | Finance department | Finance staff |
-| NW-BusinessDevelopment | Business Development department | BD staff |
+| NW-Business Development | Business Development department | BD staff |
 | NW-Operations | Admin group; the only group allowed to create Teams | Head of Operations, IT |
 
 **Path:** Entra admin center → Groups → All groups → New group (Security).
 
 ### 1.4 Naming policy and blocked words
 - **Path:** Entra admin center → Groups → Naming policy.
-- Prefix: attribute `[Department]` followed by `-` so groups appear as `Design-ProjectName`.
+- Prefix: attribute `[Department]` followed by `-` so groups appear as `Design-Project Name`.
 - Blocked words list: `CEO, Payroll, HR, Legal, Salary, Admin` (adjust to taste).
 - Note: Global Admins and some admin roles are exempt from the policy.
 
 ### 1.5 Restricting group and Team creation
 1. Entra admin center → Groups → General → set **Users can create Microsoft 365 groups** to **No** (applies tenant-wide).
-2. The portal toggle cannot allow a specific group. In **Graph Explorer** (signed in as Global Admin, `Directory.ReadWrite.All` consented), create the directory setting from the **Group.Unified** template with:
-   - `EnableGroupCreation = false`
-   - `GroupCreationAllowedGroupId = <object ID of NW-Operations>`
+2. The portal toggle cannot allow a specific group. In **Graph Explorer** (signed in as Global Admin, `Directory. Read write. All` consented), create the directory setting from the **Group. Unified** template with:
+   - `Enable Group Creation = false`
+   - `Group Creation Allowed Group Id = <object ID of NW-Operations>`
 3. Verify with a standard user (see section 6).
 
 > Record the exact request body you used in your repo's `scripts/README.md`.
